@@ -1,0 +1,2261 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to view and edit ontologies, and explore their data, with OntoCanvas.">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="../../uris-and-versions/">
+      
+      
+        <link rel="next" href="../individuals/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/OntoCanvas.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>SPARQL queries - OntoCanvas documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OntoCanvas documentation" class="md-header__button md-logo" aria-label="OntoCanvas documentation" data-md-component="logo">
+      
+  <img src="../../assets/OntoCanvas.png" alt="OntoCanvas documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OntoCanvas documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SPARQL queries
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/alelom/OntoCanvas" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alelom/OntoCanvas
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OntoCanvas documentation" class="md-nav__button md-logo" aria-label="OntoCanvas documentation" data-md-component="logo">
+      
+  <img src="../../assets/OntoCanvas.png" alt="OntoCanvas documentation">
+
+    </a>
+    OntoCanvas documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/alelom/OntoCanvas" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alelom/OntoCanvas
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The canvas
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  The canvas
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../canvas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Moving around and selecting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Search
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/keyboard-and-touch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keyboard, mouse and touch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Editing
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Editing
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editing/classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Classes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editing/relationships/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Relationships
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editing/data-properties/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data properties
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editing/annotation-properties/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Annotation properties
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editing/undo-and-delete/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Undo, redo and delete
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OWL constructs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  OWL constructs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../owl/restrictions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Restrictions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../owl/class-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Class expressions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../owl/imports-and-external-terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Imported and external terms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Display
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Display
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../display/layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Layouts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../display/display-config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Display configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../display/descriptions-and-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Descriptions and images
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Saving
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../uris-and-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Term URIs and versions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data and queries
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Data and queries
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SPARQL queries
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SPARQL queries
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#open-the-query-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open the Query tab
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-and-run-a-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Write and run a query
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Write and run a query">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#edit-the-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Edit the query
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-query-runs-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What a query runs over
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read the results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Read the results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#result-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Result limits
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#show-a-result-in-the-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Show a result in the graph
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Show a result in the graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#outline-the-result-after-each-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Outline the result after each run
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select-the-result-in-the-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Select the result in the graph
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-construct-result-to-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add a CONSTRUCT result to the data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reuse-a-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reuse a query
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reuse a query">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#query-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Query history
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saved-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saved queries
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prefixes-in-rdfxml-and-json-ld-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prefixes in RDF/XML and JSON-LD files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-something-goes-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When something goes wrong
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../individuals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Individuals
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-files-and-folders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data files and folders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Checks (SHACL)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Embedding
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/url-parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  URL parameters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Comparison with other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#open-the-query-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open the Query tab
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-and-run-a-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Write and run a query
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Write and run a query">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#edit-the-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Edit the query
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-query-runs-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What a query runs over
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read the results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Read the results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#result-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Result limits
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#show-a-result-in-the-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Show a result in the graph
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Show a result in the graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#outline-the-result-after-each-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Outline the result after each run
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select-the-result-in-the-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Select the result in the graph
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-construct-result-to-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add a CONSTRUCT result to the data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reuse-a-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reuse a query
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reuse a query">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#query-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Query history
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saved-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saved queries
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prefixes-in-rdfxml-and-json-ld-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prefixes in RDF/XML and JSON-LD files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-something-goes-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When something goes wrong
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="././" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Data and queries
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/alelom/OntoCanvas/edit/main/docs/data/sparql.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+<h1 id="sparql-queries">SPARQL queries<a class="headerlink" href="#sparql-queries" title="Permanent link">&para;</a></h1>
+<p>The <strong>Query</strong> tab of the side panel runs SPARQL queries over the open ontology, the ontologies read with it as context, and any
+data you added to it. Use it to ask questions the graph does not answer at a glance: every subclass at any depth, the
+individuals of a class, counts, or a derived set of triples. Queries are read-only: nothing you run changes the ontology.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The side panel is not available in an embedded view.</p>
+</div>
+<h2 id="open-the-query-tab">Open the Query tab<a class="headerlink" href="#open-the-query-tab" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Open an ontology (or <a href="../data-files-and-folders/">data files with no ontology</a>).</li>
+<li>In the graph toolbar, next to <strong>Add Edge</strong>, click <strong>SPARQL query</strong>.</li>
+</ol>
+<p>The side panel opens on the <strong>Query</strong> tab. Click <strong>SPARQL query</strong> again, or the <strong>×</strong> at the top of the panel, to close it.
+The panel also has an <strong>Individuals</strong> tab (see <a href="../individuals/">Individuals</a>) and a <strong>Checks</strong> tab (see
+<a href="../checks/">Checks (SHACL)</a>).</p>
+<p>Try it with <a href="https://alelom.github.io/OntoCanvas/?onto=https://raw.githubusercontent.com/alelom/OntoCanvas/main/examples/sparql/query-panel.ttl">query-panel.ttl</a>,
+a small ontology whose header comment lists queries to run: a property path, a language tag, a blank node, an aggregate,
+<code>ASK</code>, <code>CONSTRUCT</code> and a refused update.</p>
+<h2 id="write-and-run-a-query">Write and run a query<a class="headerlink" href="#write-and-run-a-query" title="Permanent link">&para;</a></h2>
+<p>The editor starts with a query you can run as it is:</p>
+<ul>
+<li>for an ontology, a <code>SELECT</code> that lists every class with its label;</li>
+<li>for a file that holds individuals, a <code>SELECT</code> that lists the individuals with their classes.</li>
+</ul>
+<p>Above the query are <code>PREFIX</code> lines for <code>rdf</code>, <code>rdfs</code>, <code>owl</code> and <code>xsd</code>, followed by every prefix the open file declares, so you
+can write names such as <code>:Room</code> or <code>owl:Class</code> straight away.</p>
+<p>To run a query:</p>
+<ol>
+<li>Edit the text in the editor.</li>
+<li>Click <strong>Run</strong>, or press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-enter">Enter</kbd></span> (<span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-enter">Enter</kbd></span> on a Mac).</li>
+<li>To stop a query that takes too long, click <strong>Stop</strong>. The status line then says "Stopped."</li>
+</ol>
+<p>The status line next to <strong>Run</strong> says how many rows or triples came back and how long the query took.</p>
+<p>For example, with <code>query-panel.ttl</code> open:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span> <span class="nv">?c</span> <span class="k">WHERE</span> <span class="p">{</span> <span class="nv">?c</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span><span class="o">+</span> <span class="p">:</span><span class="nt">Space</span> <span class="p">}</span>
+</code></pre></div>
+<p>returns <code>:Bedroom</code> and <code>:Room</code>, the subclasses of <code>:Space</code> at any depth.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code>INSERT</code>, <code>DELETE</code> and other update queries are refused with "SPARQL update queries are not supported: queries are
+read-only." To change the ontology, edit it on the canvas.</p>
+</div>
+<h3 id="edit-the-query">Edit the query<a class="headerlink" href="#edit-the-query" title="Permanent link">&para;</a></h3>
+<p>The editor highlights SPARQL syntax, matches brackets and wraps long lines. It keeps its own undo history:</p>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-enter">Enter</kbd></span> / <span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-enter">Enter</kbd></span></td>
+<td>Run the query</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span></td>
+<td>Undo the last edit in the editor</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-y">Y</kbd></span> or <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-z">Z</kbd></span></td>
+<td>Redo</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-tab">Tab</kbd></span></td>
+<td>Leave the editor (focus moves to the next control)</td>
+</tr>
+</tbody>
+</table>
+<p>When you open another ontology, an editor you have not edited gets the new file's starting query and prefixes. Undo does not
+bring back the previous ontology's query. A query you have edited is kept; if the new file declares other prefixes than the
+ones in your query, a note says that a name like <code>:Room</code> may not match, and you should edit the <code>PREFIX</code> lines.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the editor cannot be loaded (for example, offline), a plain text box takes its place. You can still write and run
+queries in it.</p>
+</div>
+<h2 id="what-a-query-runs-over">What a query runs over<a class="headerlink" href="#what-a-query-runs-over" title="Permanent link">&para;</a></h2>
+<p>A query sees, as one dataset:</p>
+<ul>
+<li>the triples of the open ontology, including your unsaved edits;</li>
+<li>the ontologies read as context: the ontology's imports and the ontologies named by added data (see
+  <a href="../data-files-and-folders/">Data files and folders</a>). They are read-only;</li>
+<li>the data you added in the <strong>Individuals</strong> tab, including every named graph, even the ones you unticked there.</li>
+</ul>
+<p>When data is added, a line above the editor says "Querying the ontology and N data files." with a <strong>manage in Individuals</strong>
+button that opens the tab where data is added and removed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Classes drawn as faded stubs because they come from another ontology are not part of the open ontology's own triples. They
+are only in the query data when that ontology is read as context.</p>
+</div>
+<p>The default graph of a query is the merge of every graph: a triple stated in two files or two named graphs counts once. To
+query one named graph, use <code>GRAPH</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span> <span class="nv">?s</span> <span class="nv">?p</span> <span class="nv">?o</span> <span class="k">WHERE</span> <span class="p">{</span> <span class="k">GRAPH</span> <span class="nl">&lt;http://example.org/batch/1&gt;</span> <span class="p">{</span> <span class="nv">?s</span> <span class="nv">?p</span> <span class="nv">?o</span> <span class="p">}</span> <span class="p">}</span> <span class="k">LIMIT</span> <span class="mi">20</span>
+</code></pre></div>
+<h2 id="read-the-results">Read the results<a class="headerlink" href="#read-the-results" title="Permanent link">&para;</a></h2>
+<p>What you see depends on the kind of query.</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT</code></td>
+<td>A table with one column per variable (<code>?class</code>, <code>?label</code>, …)</td>
+</tr>
+<tr>
+<td><code>ASK</code></td>
+<td><code>true</code> or <code>false</code></td>
+</tr>
+<tr>
+<td><code>CONSTRUCT</code>, <code>DESCRIBE</code></td>
+<td>The triples, as Turtle text</td>
+</tr>
+</tbody>
+</table>
+<p>In the table:</p>
+<ul>
+<li>an IRI is shown as a prefixed name (<code>owl:Class</code>) when a prefix fits, otherwise in full as <code>&lt;…&gt;</code>;</li>
+<li>a literal is quoted, with its language tag (<code>"Raum"@de</code>) or its datatype (<code>"5"^^xsd:integer</code>);</li>
+<li>a blank node is shown as <code>_:label</code>;</li>
+<li>an empty cell means the variable has no value in that row.</li>
+</ul>
+<p>Hover over a cell to see its full value. When a value names an image (a <code>.png</code>, <code>.jpg</code> or similar path or address), hovering
+the cell shows the image, if it can be found in the folder you opened or next to the data's address.</p>
+<h3 id="result-limits">Result limits<a class="headerlink" href="#result-limits" title="Permanent link">&para;</a></h3>
+<p>The panel reads at most <strong>500 rows</strong> (or 500 triples) of a result. When there are more, the status line says "The first 500
+rows in … ms; there are more". Add a <code>LIMIT</code>, or a more selective pattern, to see the rows you want. Your own <code>LIMIT</code> and
+<code>OFFSET</code> still apply when they are smaller.</p>
+<h2 id="show-a-result-in-the-graph">Show a result in the graph<a class="headerlink" href="#show-a-result-in-the-graph" title="Permanent link">&para;</a></h2>
+<h3 id="outline-the-result-after-each-run">Outline the result after each run<a class="headerlink" href="#outline-the-result-after-each-run" title="Permanent link">&para;</a></h3>
+<p>With <strong>Show results in the graph</strong> ticked (next to <strong>Run</strong>), each run outlines in the graph the classes, relationships and drawn
+individuals that the result names, and brings them into view. Nothing is selected.</p>
+<ul>
+<li>A line says what was outlined, for example "2 classes outlined in the graph.", with <strong>Clear</strong> to remove the outline.</li>
+<li>When the result names more than 500 things in the graph, the line says there are too many to outline.</li>
+<li>When the result names everything that is drawn, nothing is outlined.</li>
+</ul>
+<p>Untick the box to turn this off. Your choice is remembered in the browser.</p>
+<h3 id="select-the-result-in-the-graph">Select the result in the graph<a class="headerlink" href="#select-the-result-in-the-graph" title="Permanent link">&para;</a></h3>
+<p>Above a result that names something drawn, a <strong>Select in graph</strong> button says what it selects, for example
+<strong>Select in graph (2 classes)</strong> or <strong>Select in graph (1 relationship)</strong>. Click it to select those nodes and edges and bring
+them into view.</p>
+<ul>
+<li>A <code>SELECT</code> result is matched row by row: an IRI in a cell matches a class, a relationship or an individual drawn in the graph.
+  A property named without the two ends of an edge selects every edge that uses it.</li>
+<li>A <code>CONSTRUCT</code> or <code>DESCRIBE</code> result is matched triple by triple. The status line says how many of its triples are in the graph,
+  for example "; 2 of 3 are in the graph".</li>
+<li>Individuals in the result that are not drawn yet are drawn first, up to the limit of individuals the graph draws (300). The
+  button says so, for example <strong>Select in graph (draws 12 individuals)</strong>. A query on its own never draws individuals.</li>
+</ul>
+<p>A result with nothing to match (such as a <code>COUNT</code>) has no button.</p>
+<h2 id="add-a-construct-result-to-the-data">Add a CONSTRUCT result to the data<a class="headerlink" href="#add-a-construct-result-to-the-data" title="Permanent link">&para;</a></h2>
+<p>A <code>CONSTRUCT</code> or <code>DESCRIBE</code> result can be kept as data. This is how you apply a rule that derives triples and then look at
+what it derived:</p>
+<ol>
+<li>Run a <code>CONSTRUCT</code> or <code>DESCRIBE</code> query.</li>
+<li>Under the result, click <strong>Add result to the data</strong>.</li>
+</ol>
+<p>The query runs again over the same sources, without the 500-triple display limit, and its triples are added as a data source
+named "Query result", in the named graph <code>urn:ontocanvas:result</code>. The status line says how many triples were added.</p>
+<ul>
+<li>The result is listed in the <strong>Individuals</strong> tab, can be hidden or removed like any data, is queried and drawn with the rest,
+  and is never saved.</li>
+<li>Adding a result again replaces the one added before. The earlier result is not part of the input of the new one.</li>
+<li>A result of more than 200,000 triples, or of no triples, is not added; a message says why.</li>
+</ul>
+<p>The <a href="https://github.com/alelom/OntoCanvas/tree/main/examples/datasets/adiro-promotion">adiro-promotion dataset</a> shows this with
+local files: open <code>fields.ttl</code> as the ontology, add <code>assertions.nq</code> in the Individuals tab (<strong>From a file…</strong>), paste the rule
+in <code>promotion.rq</code> into the editor and run it. It gives two triples; <strong>Add result to the data</strong> keeps them as a graph of their
+own, drawn and queried with the assertions.</p>
+<h2 id="reuse-a-query">Reuse a query<a class="headerlink" href="#reuse-a-query" title="Permanent link">&para;</a></h2>
+<h3 id="query-history">Query history<a class="headerlink" href="#query-history" title="Permanent link">&para;</a></h3>
+<p>Every query you run is recorded for the open ontology. The <strong>History (N)</strong> list above the editor offers them again, newest
+first, each with the time it was run and its first line.</p>
+<ul>
+<li>Choosing one puts it in the editor. It does not run it.</li>
+<li>The history is kept per ontology (by its ontology IRI, or by its file name when it declares none), in the browser: up to 30
+  queries per ontology and 50 ontologies.</li>
+<li><strong>Clear</strong> forgets the queries run on this ontology.</li>
+</ul>
+<h3 id="saved-queries">Saved queries<a class="headerlink" href="#saved-queries" title="Permanent link">&para;</a></h3>
+<p>You can load a library of saved queries (<code>.rq</code> or <code>.sparql</code> files):</p>
+<ol>
+<li>Click <strong>Load saved queries…</strong> above the editor.</li>
+<li>Next to <strong>From</strong>, click <strong>Files…</strong> to pick query files (or a manifest), <strong>Folder…</strong> to pick a folder of checks, or type the
+   address of a manifest or a query and click <strong>Load</strong>.</li>
+<li>Choose a query in the <strong>Saved queries (N)</strong> list. It is put in the editor, not run.</li>
+</ol>
+<p>Each query is titled by its manifest entry, or else by its first comment line, or else by its file name. Queries loaded with a
+manifest are grouped under the manifest's title. <strong>Clear</strong> next to the list forgets the saved queries. The library is kept
+while you open other ontologies in the same session. Manifests are described in <a href="../checks/">Checks (SHACL)</a>.</p>
+<p>Try it with the <a href="https://alelom.github.io/OntoCanvas/?onto=https://raw.githubusercontent.com/alelom/OntoCanvas/main/examples/checks/readings.ttl&amp;data=https://raw.githubusercontent.com/alelom/OntoCanvas/main/examples/checks/readings-data.ttl&amp;checks=https://raw.githubusercontent.com/alelom/OntoCanvas/main/examples/checks/manifest.json">readings example</a>,
+which opens an ontology with its data and a manifest of two saved queries and two shapes files.</p>
+<h2 id="prefixes-in-rdfxml-and-json-ld-files">Prefixes in RDF/XML and JSON-LD files<a class="headerlink" href="#prefixes-in-rdfxml-and-json-ld-files" title="Permanent link">&para;</a></h2>
+<p>For an RDF/XML file, the starting <code>PREFIX</code> lines include the namespaces declared on its root element. For a JSON-LD file, they
+include the namespace terms of its <code>@context</code>, but not its term shortcuts. Try
+<a href="https://alelom.github.io/OntoCanvas/?onto=https://raw.githubusercontent.com/alelom/OntoCanvas/main/examples/sparql/rdfxml-prefixes.rdf">rdfxml-prefixes.rdf</a>
+and
+<a href="https://alelom.github.io/OntoCanvas/?onto=https://raw.githubusercontent.com/alelom/OntoCanvas/main/examples/sparql/jsonld-prefixes.jsonld">jsonld-prefixes.jsonld</a>.</p>
+<h2 id="when-something-goes-wrong">When something goes wrong<a class="headerlink" href="#when-something-goes-wrong" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Open an ontology first: there is nothing to query yet."</td>
+<td>Open an ontology or data files, then run again.</td>
+</tr>
+<tr>
+<td>A syntax error from the parser</td>
+<td>Fix the query text and run it again.</td>
+</tr>
+<tr>
+<td>"Another ontology was opened while the query ran, so its result was dropped. Run it again."</td>
+<td>Run the query again on the new ontology.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../uris-and-versions/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Term URIs and versions">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Term URIs and versions
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../individuals/" class="md-footer__link md-footer__link--next" aria-label="Next: Individuals">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Individuals
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2316 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to view and edit ontologies, and explore their data, with OntoCanvas.">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="../reference/url-parameters/">
+      
+      
+        <link rel="next" href="../comparison/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/OntoCanvas.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Examples - OntoCanvas documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="OntoCanvas documentation" class="md-header__button md-logo" aria-label="OntoCanvas documentation" data-md-component="logo">
+      
+  <img src="../assets/OntoCanvas.png" alt="OntoCanvas documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OntoCanvas documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Examples
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/alelom/OntoCanvas" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alelom/OntoCanvas
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="OntoCanvas documentation" class="md-nav__button md-logo" aria-label="OntoCanvas documentation" data-md-component="logo">
+      
+  <img src="../assets/OntoCanvas.png" alt="OntoCanvas documentation">
+
+    </a>
+    OntoCanvas documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/alelom/OntoCanvas" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alelom/OntoCanvas
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The canvas
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  The canvas
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../canvas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Moving around and selecting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Search
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/keyboard-and-touch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keyboard, mouse and touch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Editing
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Editing
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editing/classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Classes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editing/relationships/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Relationships
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editing/data-properties/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data properties
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editing/annotation-properties/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Annotation properties
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editing/undo-and-delete/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Undo, redo and delete
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OWL constructs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  OWL constructs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../owl/restrictions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Restrictions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../owl/class-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Class expressions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../owl/imports-and-external-terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Imported and external terms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Display
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Display
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../display/layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Layouts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../display/display-config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Display configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../display/descriptions-and-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Descriptions and images
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Saving
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uris-and-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Term URIs and versions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data and queries
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Data and queries
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/sparql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SPARQL queries
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/individuals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Individuals
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/data-files-and-folders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data files and folders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Checks (SHACL)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Embedding
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/url-parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  URL parameters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#class-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Class expressions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#display" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Display
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imported-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Imported terms
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Layout
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationships" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Relationships
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restrictions-and-data-ranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Restrictions and data ranges
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saving
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sparql-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SPARQL queries
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Datasets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Checks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#term-uris" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Term URIs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Versions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Comparison with other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#class-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Class expressions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#display" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Display
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imported-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Imported terms
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Layout
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationships" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Relationships
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restrictions-and-data-ranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Restrictions and data ranges
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saving
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sparql-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SPARQL queries
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Datasets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Checks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#term-uris" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Term URIs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Versions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../reference/url-parameters/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/alelom/OntoCanvas/edit/main/docs/examples.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+<h1 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h1>
+<p>Small, self-contained ontologies, each showing one feature of OntoCanvas. Every file's header comment says what it
+shows and what you should see. Click an example's name to open it in OntoCanvas; the last column links to the file
+itself on GitHub.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Any ontology on the web opens the same way: add <code>?onto=</code> and its address to the OntoCanvas address. See
+<a href="../reference/url-parameters/">URL parameters</a>.</p>
+</div>
+<h2 id="class-expressions">Class expressions<a class="headerlink" href="#class-expressions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fclass-expressions%2Funion.ttl">union.ttl</a></td>
+<td><code>owl:unionOf</code> (∪) in domains and ranges, including a domain-only union</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/class-expressions/union.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fclass-expressions%2Fintersection.ttl">intersection.ttl</a></td>
+<td><code>owl:intersectionOf</code> (∩)</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/class-expressions/intersection.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fclass-expressions%2Fcomplement.ttl">complement.ttl</a></td>
+<td><code>owl:complementOf</code> (¬), including a self-loop case like FOAF <code>made</code></td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/class-expressions/complement.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fclass-expressions%2FoneOf.ttl">oneOf.ttl</a></td>
+<td><code>owl:oneOf</code> enumerations ({}) of individuals and literals</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/class-expressions/oneOf.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fclass-expressions%2Fall-class-expressions.ttl">all-class-expressions.ttl</a></td>
+<td>All four constructors side by side</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/class-expressions/all-class-expressions.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fclass-expressions%2Fself-loop-restriction.ttl">self-loop-restriction.ttl</a></td>
+<td>A ∪ / ¬ member that is also a restriction self-loop: corner badge, not a mark on the loop</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/class-expressions/self-loop-restriction.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fclass-expressions%2Fread-only-edges.ttl">read-only-edges.ttl</a></td>
+<td>Relationships drawn from a class expression are read-only: locked Edit-edge form, refused delete</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/class-expressions/read-only-edges.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fclass-expressions%2Fnested.ttl">nested.ttl</a></td>
+<td>Nested expressions and their full formula, e.g. <code>¬(Agent ∪ OnlineAccount)</code></td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/class-expressions/nested.ttl">TTL</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="display">Display<a class="headerlink" href="#display" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdisplay%2Fthing-data-properties.ttl">thing-data-properties.ttl</a></td>
+<td>Data properties with domain owl:Thing drawn once under owl:Thing; a toggle draws them under every class</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/display/thing-data-properties.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdisplay%2Fimported-note.ttl">imported-note.ttl</a></td>
+<td>A small "(defined by: <prefix or ontology name>)" line above the label of imported classes and relationships</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/display/imported-note.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdisplay%2Ftooltips.ttl">tooltips.ttl</a></td>
+<td>One hover tooltip, in one style, for classes, relationship labels and lines</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/display/tooltips.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdisplay%2Fdefinitions.ttl">definitions.ttl</a></td>
+<td>A term's <code>skos:definition</code> as its description, with its <code>rdfs:comment</code> after it under a "Comment" label (a "Show comments" box turns that off); a term with no definition shows its comment as before; several values in a stable order (display language, English, untagged, other)</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/display/definitions.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdisplay%2Fmenu-groups.ttl">menu-groups.ttl</a></td>
+<td>The property menus list the ontology's own properties first; imported ones in a collapsed "From other ontologies" group by source; annotations that cannot style a class with only show usages, edit and delete; deprecated ones in "Deprecated", greyed, struck through and never styling a class; those used nowhere in "Not used". Open by URL: it imports <a href="https://github.com/alelom/OntoCanvas/blob/main/examples/display/menu-groups-base.ttl">menu-groups-base.ttl</a> from next to it</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/display/menu-groups.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdisplay%2Fexample-images.ttl">example-images.ttl</a></td>
+<td>A term's example images (ADIRO's <code>exampleImage</code>) in its hover tooltip, under the comment: one image, or several rotating every 2 s with <code>‹ 1/3 ›</code>; on classes, relationships and data properties; a missing image says so. Open by URL: the images load from the <a href="https://github.com/alelom/OntoCanvas/tree/main/examples/display/exampleImage">exampleImage</a> folder next to it</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/display/example-images.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdisplay%2Fimage-properties.ttl">image-properties.ttl</a></td>
+<td>Images in the hover tooltip from standard properties, read whenever used: <code>foaf:depiction</code>, <code>schema:image</code> (a URL or an image node with <code>schema:contentUrl</code>), and a property declared a subproperty of one of them; several in one carousel. Open by URL: the images load from the <a href="https://github.com/alelom/OntoCanvas/tree/main/examples/display/images">images</a> folder next to it</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/display/image-properties.ttl">TTL</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="imported-terms">Imported terms<a class="headerlink" href="#imported-terms" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fimports%2Fimported-terms.ttl">imported-terms.ttl</a></td>
+<td>Terms used from an imported ontology: a restriction edge to an imported class (read-only), a data property listed once, prefixed identifiers</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/imports/imported-terms.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fimports%2Ffetchable-child.ttl">fetchable-child.ttl</a></td>
+<td>An import that can be fetched: it is read from next to the file, and what its parent declares (an object property, two data properties) is listed in the menus as read-only context, never drawn. Needs <code>fetchable-parent.ttl</code> beside it</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/imports/fetchable-child.ttl">TTL</a>, <a href="https://github.com/alelom/OntoCanvas/blob/main/examples/imports/fetchable-parent.ttl">parent</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fimports%2Fsame-local-name-stub.ttl">same-local-name-stub.ttl</a></td>
+<td>A class with the same local name as an external stub it subclasses (<code>:Party</code> and <code>std:Party</code>): the ontology opens, its own class keeps the name whatever the declaration order, and the stub is a separate external node with the <code>subClassOf</code> line</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/imports/same-local-name-stub.ttl">TTL</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="layout">Layout<a class="headerlink" href="#layout" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Flayout%2Fhierarchy-tiers.ttl">hierarchy-tiers.ttl</a></td>
+<td>With its display config ticking <strong>Tiers</strong> for <code>subClassOf</code> and <code>contains</code> (Object Properties): <em>Page element</em> goes one tier below <em>Page</em>, the common container of its subclasses; <em>Author</em> and <em>Format</em> go below <em>Page</em>, which points to them. Untick <code>contains</code> to compare; <strong>↶ Restore positions</strong> undoes a layout change; <strong>Layered (ELK)</strong> lays out the same tiers with ELK</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/layout/hierarchy-tiers.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Flayout%2Fbroad-menu.ttl">broad-menu.ttl</a></td>
+<td>A broad, shallow hierarchy like the pizza ontology. <em>Dish</em> (17 children), <em>Vegetable</em> (8) and <em>Cheese</em> (6) show their leaves as a block of several columns, not one row; untick <strong>Stack many leaves under their parent</strong> to compare. <em>Cheesy dish</em> and the other classes defined by <code>owl:equivalentClass</code> sit one tier below <em>Dish</em> or <em>Ingredient</em>, not apart</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/layout/broad-menu.ttl">TTL</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="relationships">Relationships<a class="headerlink" href="#relationships" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Frelationships%2Fone-edge-type-per-property.ttl">one-edge-type-per-property.ttl</a></td>
+<td>A property drawn by both a restriction and its domain/range is one relationship type, listed once</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/relationships/one-edge-type-per-property.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Frelationships%2Fadd-relationship-then-ok.ttl">add-relationship-then-ok.ttl</a></td>
+<td>Adding a relationship: type its name and click OK straight away; the edge is added</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/relationships/add-relationship-then-ok.ttl">TTL</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="restrictions-and-data-ranges">Restrictions and data ranges<a class="headerlink" href="#restrictions-and-data-ranges" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Frestrictions%2Frestriction-kinds.ttl">restriction-kinds.ttl</a></td>
+<td>∃ ∀ ∋ ⟲ restrictions and cardinalities as edge labels; read-only kinds</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/restrictions/restriction-kinds.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Frestrictions%2Fdata-ranges.ttl">data-ranges.ttl</a></td>
+<td>Datatype facets, datatype unions/complements, qualified data cardinalities</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/restrictions/data-ranges.ttl">TTL</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="saving">Saving<a class="headerlink" href="#saving" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsaving%2Fdata-restriction-cardinality.ttl">data-restriction-cardinality.ttl</a></td>
+<td>Data-property restrictions are saved in the OWL 2 qualified form; the older unqualified form is still read; an edit changes only its own lines</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/saving/data-restriction-cardinality.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsaving%2Fundo-delete-class.ttl">undo-delete-class.ttl</a></td>
+<td>Undo after deleting a class restores all of it: comment, annotation, axioms, restrictions, and read-only restrictions pointing to it</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/saving/undo-delete-class.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsaving%2Fkeeps-source-layout.ttl">keeps-source-layout.ttl</a></td>
+<td>Saving changes only the lines an edit touches, in a file with class expressions, a class described in two statements, list values, an object list over several lines and a predicate on two lines</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/saving/keeps-source-layout.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsaving%2Fbase-relative-iris.ttl">base-relative-iris.ttl</a></td>
+<td>Terms written as <code>&lt;#Term&gt;</code> under <code>@base</code> are saved in place, not appended again</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/saving/base-relative-iris.ttl">TTL</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sparql-queries">SPARQL queries<a class="headerlink" href="#sparql-queries" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Fquery-panel.ttl">query-panel.ttl</a></td>
+<td>A small ontology with queries to try in the SPARQL side panel: a property path, a language tag, a blank node, an aggregate, ASK, CONSTRUCT, and a refused update</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/sparql/query-panel.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Fquery-panel.ttl&amp;data=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Fquery-panel-data.ttl">query-panel-data.ttl</a> (opens <code>query-panel.ttl</code> with it added)</td>
+<td>Individuals to <strong>add</strong> to <code>query-panel.ttl</code> ("From a file..." in the Individuals tab, or its raw URL in the field), not to open on its own: queries over the ontology and the data together, the data drawn only when asked (Show in graph in the Individuals tab) and never saved, Remove</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/sparql/query-panel-data.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Finstance-data.ttl">instance-data.ttl</a></td>
+<td>A file of instance data: one class drawn with its four individuals (undeclared classes get no dashed edge), and a SPARQL starting query that lists them</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/sparql/instance-data.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Findividuals-small.ttl">individuals-small.ttl</a></td>
+<td>A small file with its individuals (10): few enough that every one is drawn by itself, orange ellipses with dashed edges to their class and solid edges between them; Clear individuals, Show in graph</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/sparql/individuals-small.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Findividuals-building.ttl">individuals-building.ttl</a></td>
+<td>A building with 17 individuals and nine kinds of relationship between them (adjacent to, connects, hosts, separates, responsible for, ...): an individual of two classes, one whose class is not declared, values in the tooltips</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/sparql/individuals-building.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Findividuals-hub.ttl">individuals-hub.ttl</a></td>
+<td>A hub: a building with 122 linked individuals among 135. Nothing is drawn by itself; Show in graph draws 50 neighbours, "Show 50 more" the rest, a second individual adds its own</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/sparql/individuals-hub.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Findividuals-vocabulary.ttl">individuals-vocabulary.ttl</a></td>
+<td>Individuals that describe the ontology: three field kinds of a class the file never declares are joined to a faded stub of it; in the Individuals tab, the class and the relationship a kind points at are buttons that select them in the graph; drawing the kinds fits the view to them</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/sparql/individuals-vocabulary.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Findividuals-records.ttl&amp;data=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Findividuals-records-data.trig">individuals-records.ttl</a> (opens it with <code>individuals-records-data.trig</code> added)</td>
+<td>A building survey and two inspections in two named graphs, 39 individuals: the search box finds an individual that is not drawn ("room 01"), and picking it draws it selected and opens its record card (properties grouped, the graph of each value, what refers to it, Back, Copy IRI); "Relationship names select: instances" in the bottom bar makes "hasWall" draw its 36 instances with their links selected</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/sparql/individuals-records.ttl">TTL</a>, <a href="https://github.com/alelom/OntoCanvas/blob/main/examples/sparql/individuals-records-data.trig">data</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Frdfxml-prefixes.rdf">rdfxml-prefixes.rdf</a></td>
+<td>An RDF/XML file: the SPARQL panel starts with its root element's namespaces (<code>PREFIX :</code>, <code>PREFIX ex:</code>), which rdf-parse does not report</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/sparql/rdfxml-prefixes.rdf">RDF/XML</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fsparql%2Fjsonld-prefixes.jsonld">jsonld-prefixes.jsonld</a></td>
+<td>A JSON-LD file: the panel starts with the namespace terms of its <code>@context</code> (<code>PREFIX ex:</code>, <code>PREFIX other:</code>), and not with the term shortcuts (<code>label</code>, <code>subClassOf</code>)</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/sparql/jsonld-prefixes.jsonld">JSON-LD</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="datasets">Datasets<a class="headerlink" href="#datasets" title="Permanent link">&para;</a></h2>
+<p>Data as batch processes produce it, one folder per dataset, with a README of its own. Open the folder's ontology, then add its data.</p>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdatasets%2Frun-parts%2Fvocabulary.ttl&amp;data=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdatasets%2Frun-parts%2Fpart-0001.nq.gz&amp;data=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdatasets%2Frun-parts%2Fpart-0002.nq.gz">run-parts</a></td>
+<td>A run in two numbered parts of gzip-compressed N-Quads, one named graph per batch: decompressed in the browser, added several at once or by drag and drop; the graphs listed in the Individuals tab with a checkbox each, and seen by queries (<code>run.trig</code> has both batches in one file)</td>
+<td><a href="https://github.com/alelom/OntoCanvas/tree/main/examples/datasets/run-parts/">folder</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fw3id.org%2Fadiro%2Fadiro_drawing_metadata%2F7.0.1&amp;data=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdatasets%2Fadiro-run%2Fpart-0001.nq.gz">adiro-run</a></td>
+<td>A run that names the ontology versions it was made with (<code>prov:used</code>): they are read on their own, and then name the classes of its individuals, drawn as class nodes "defined by" their module with the count of their individuals. Start from the file on its own (Explore data files…) to see all three read</td>
+<td><a href="https://github.com/alelom/OntoCanvas/tree/main/examples/datasets/adiro-run/">folder</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdatasets%2Frun-folder%2Fruns%2Frun-0001%2Frun.ttl&amp;data=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdatasets%2Frun-folder%2Fruns%2Frun-0001%2Fpart-0001.nq.gz&amp;data=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdatasets%2Frun-folder%2Fruns%2Frun-0001%2Fpart-0002.nq.gz&amp;data=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fdatasets%2Frun-folder%2Fruns%2Frun-0001%2Fpart-0003.nq.gz">run-folder</a></td>
+<td>The folder of a run: three compressed parts in two named graphs, a Turtle file, titleblock crops kept as ADIRO models them (an image of the frame that covers the titleblock's box) under drawing paths with <code>&amp;</code>, <code>#</code> and commas, and a README. Opened as a folder (Explore a folder…, From a folder…, or dropped), every data file is added and each titleblock shows its crop in its detail and tooltip, and a query result shows it on hover over its path, though the data names it relative to the folder above <code>runs/</code>, percent-encoded. The link opens it by address, where the paths resolve next to the parts</td>
+<td><a href="https://github.com/alelom/OntoCanvas/tree/main/examples/datasets/run-folder/">folder</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/alelom/OntoCanvas/tree/main/examples/datasets/adiro-job/">adiro-job</a></td>
+<td>A whole job as a folder tree: two runs (one in two parts) each with a <code>part-0001.nq.gz</code> of its own, the merged copy of one, images, and metadata. Opened as a folder (Explore a folder…, or dropped), every part is a source and a named graph of its own, the repeated part names are no missing-part notice, and the graphs are listed. Local only: pick the <code>job</code> folder</td>
+<td><a href="https://github.com/alelom/OntoCanvas/tree/main/examples/datasets/adiro-job/">folder</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/alelom/OntoCanvas/tree/main/examples/datasets/adiro-promotion/">adiro-promotion</a></td>
+<td>ADIRO field assertions in each state (accepted, superseded, pending, rejected, of a kind with no property) and the promotion rule of the ADIRO checks. Run it in the Query tab: two triples are promoted; <strong>Add result to the data</strong> keeps them as a graph of their own, drawn and queried with the assertions. Local files: open <code>fields.ttl</code>, add <code>assertions.nq</code></td>
+<td><a href="https://github.com/alelom/OntoCanvas/tree/main/examples/datasets/adiro-promotion/">folder</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="checks">Checks<a class="headerlink" href="#checks" title="Permanent link">&para;</a></h2>
+<p>A manifest (JSON) that lists saved SPARQL queries and SHACL shapes, next to the ontology and data they check. The link adds <code>?checks=&lt;manifest&gt;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fchecks%2Freadings.ttl&amp;data=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fchecks%2Freadings-data.ttl&amp;checks=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fchecks%2Fmanifest.json">readings</a></td>
+<td>Saved queries in the Query tab, titled by the manifest or by their first comment; SHACL shapes in the Checks tab, whose report groups 4 violations and 1 warning by shape, opens the card of a reading, and lists a SPARQL-based shape as not checked</td>
+<td><a href="https://github.com/alelom/OntoCanvas/tree/main/examples/checks/">folder</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="term-uris">Term URIs<a class="headerlink" href="#term-uris" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Furis%2Fversion-pinned-uris.ttl">version-pinned-uris.ttl</a></td>
+<td>Right-click → <strong>Copy version-pinned URI (2.1.0)</strong> copies a term URI in the loaded release (<code>…/2.1.0#Building</code>), from <code>owl:versionIRI</code>; greyed out for <code>rdfs:subClassOf</code>; also in embedded mode</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/uris/version-pinned-uris.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Furis%2Fversion-from-version-info.ttl">version-from-version-info.ttl</a></td>
+<td>With only <code>owl:versionInfo "1.4.0"</code>, the version-pinned URI is built as <code>&lt;ontology IRI&gt;/1.4.0#Term</code>, and its tooltip says so</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/uris/version-from-version-info.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Furis%2Flabel-differs-from-name.ttl">label-differs-from-name.ttl</a></td>
+<td>Classes and a property whose label is not their name: the edit dialogs show the term's real IRI, and "will become" only once a property label is changed</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/uris/label-differs-from-name.ttl">TTL</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Example (opens in OntoCanvas)</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fversions%2Fbuilding-2.0.0.ttl">building-2.0.0.ttl</a></td>
+<td>The bottom bar shows the version (<code>v2.0.0</code>) and a <strong>versions ▾</strong> list of the versions the ontology names (<code>owl:priorVersion</code>); choosing one opens it. Also shows a newer release when the ontology IRI or GitHub tags have one</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/versions/building-2.0.0.ttl">TTL</a></td>
+</tr>
+<tr>
+<td><a href="https://alelom.github.io/OntoCanvas/?onto=https%3A%2F%2Fraw.githubusercontent.com%2Falelom%2FOntoCanvas%2Fmain%2Fexamples%2Fimports%2Ffetchable-child.ttl">fetchable-child.ttl</a></td>
+<td><strong>Manage external references</strong> names the version each import declares, and whether the import is pinned to it or follows the latest release</td>
+<td><a href="https://github.com/alelom/OntoCanvas/blob/main/examples/imports/fetchable-child.ttl">TTL</a></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../reference/url-parameters/" class="md-footer__link md-footer__link--prev" aria-label="Previous: URL parameters">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                URL parameters
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../comparison/" class="md-footer__link md-footer__link--next" aria-label="Next: Comparison with other tools">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Comparison with other tools
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.action.edit","content.code.copy","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>
